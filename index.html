@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D.G. DESIGN SRL | Building Finishing & Structural Excellence</title>
+    <style>
+        /* DESIGN SYSTEM: ITALIAN ARCHITECTURAL MINIMALISM */
+        :root {
+            --primary: #1c1c1c;    /* Deep Onyx */
+            --accent: #d4af37;     /* Venetian Gold */
+            --bg-base: #f9f7f2;    /* Soft Travertine */
+            --text-dark: #2d3436;
+            --text-light: #ffffff;
+            --overlay: rgba(28, 28, 28, 0.8);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Optima', 'Cormorant Garamond', serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background-color: var(--bg-base);
+            overflow-x: hidden;
+        }
+
+        /* 1. HERO SECTION (Main Screen) 
+           Architectural gradient with subtle pattern
+        */
+        header {
+            height: 100vh;
+            background: linear-gradient(var(--overlay), var(--overlay)), 
+                        linear-gradient(45deg, #2c3e50 0%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Subtle tile-like texture */
+        header::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.1) 1px, transparent 0);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 7vw, 4.8rem);
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        header p {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            max-width: 800px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .cta-scroll {
+            position: absolute;
+            bottom: 40px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent);
+        }
+
+        /* 2. ABOUT US (The Italian Legacy) */
+        section { padding: 120px 10%; }
+
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .label {
+            display: block;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            color: #555;
+            text-align: justify;
+        }
+
+        /* 3. SERVICES (Building & Finishing) */
+        .services-section { background-color: #fff; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            padding: 50px;
+            background: var(--bg-base);
+            border-bottom: 5px solid transparent;
+            transition: 0.4s ease;
+        }
+
+        .service-card:hover {
+            border-bottom-color: var(--accent);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* 4. VALUES / WHY US */
+        .values-box {
+            background-color: var(--primary);
+            color: var(--text-light);
+            border-left: 8px solid var(--accent);
+        }
+
+        .values-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .val-item { flex: 1; min-width: 250px; }
+        .val-item h4 { color: var(--accent); margin-bottom: 15px; font-size: 1.3rem; }
+
+        /* 5. OUR PROCESS (Construction Steps) */
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+            padding: 40px;
+            border: 1px solid #ddd;
+            background: #fff;
+        }
+
+        .step-num {
+            font-size: 3.5rem;
+            color: #efefef;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* 6. CONTACT FORM */
+        .contact-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 70px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .form-field { margin-bottom: 25px; }
+        .form-field label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .mock-input {
+            width: 100%;
+            padding: 15px;
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            height: 55px;
+            color: #ccc;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: var(--accent);
+            padding: 20px 50px;
+            display: inline-block;
+            font-weight: bold;
+            letter-spacing: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        /* 7. CONTACTS / FOOTER */
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 100px 10% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 60px;
+        }
+
+        .footer-logo h2 { letter-spacing: 4px; color: var(--accent); }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 0.75rem;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .about-wrap { grid-template-columns: 1fr; }
+            section { padding: 80px 5%; }
+            .contact-container { padding: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>D.G. DESIGN SRL</h1>
+        <p>Italian Architectural Mastery: Specializing in High-End Building Finishing and Structural Excellence</p>
+        <div class="cta-scroll">Discover Our Craft ▼</div>
+    </header>
+
+    <section>
+        <div class="about-wrap">
+            <div>
+                <span class="label">Our Heritage</span>
+                <h2 class="section-title">Defining the Italian Built Environment</h2>
+            </div>
+            <div class="about-text">
+                <p>D.G. DESIGN SRL SEMPLIFICATA is a premier construction and finishing firm rooted in the artistic traditions of Brugine, Padova. We represent the pinnacle of "Specialty Trade Contractors," delivering integrated solutions for building finishing, structural reinforcement, and exterior aesthetics. Our mission is to transform architectural concepts into enduring realities through a meticulous blend of traditional Italian craftsmanship and modern engineering standards. From complex foundation work to the delicate final touches of building interiors, we manage every phase with a focus on longevity, structural integrity, and aesthetic harmony. At D.G. Design, we believe that every building is a legacy, and our role is to ensure that legacy is built to the highest possible standard of excellence.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <span class="label" style="text-align: center;">Core Competencies</span>
+        <h2 class="section-title" style="text-align: center;">Comprehensive Construction Provisions</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Building Finishing</h3>
+                <p>We provide exquisite interior and exterior finishing services that define the character of a structure. Our team specializes in high-quality plastering, painting, and decorative elements that meet the aesthetic demands of elite Italian architecture. We ensure that the final layer of your building reflects the quality of its foundation.</p>
+            </div>
+            <div class="service-card">
+                <h3>Specialty Structural Work</h3>
+                <p>Our expertise extends to the technical core of construction, including foundation work, building exterior contracting, and structural reinforcement. We utilize advanced materials and methods to ensure every structure we touch is resilient and compliant with the latest safety regulations. Safety and strength are the hallmarks of our structural projects.</p>
+            </div>
+            <div class="service-card">
+                <h3>Real Estate Asset Care</h3>
+                <p>Through our integrated trade services, we offer specialized maintenance and renovation for real estate assets, ensuring their value is preserved and enhanced over time. We work closely with lessors and property owners to provide technical upgrades and aesthetic refreshes that meet modern market demands. Quality care for lasting investments.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-box">
+        <span class="label">The D.G. Standard</span>
+        <h2 class="section-title" style="color: white;">Uncompromising Quality</h2>
+        <div class="values-grid">
+            <div class="val-item">
+                <h4>Artisanal Precision</h4>
+                <p>Every project is executed with the detail-oriented approach characteristic of high-end Italian craftsmanship.</p>
+            </div>
+            <div class="val-item">
+                <h4>Technical Versatility</h4>
+                <p>We navigate both the aesthetic and structural challenges of construction with equal proficiency and expert results.</p>
+            </div>
+            <div class="val-item">
+                <h4>Padova Excellence</h4>
+                <p>Operating from the heart of Veneto, we bring the region's famous dedication to industrial and architectural quality to every site.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <span class="label" style="text-align: center;">Our Systematic Approach</span>
+        <h2 class="section-title" style="text-align: center;">From Concept to Completion</h2>
+        <div class="process-flow">
+            <div class="step">
+                <div class="step-num">01</div>
+                <h4>Technical Survey</h4>
+                <p>A rigorous assessment of site conditions and architectural plans to define structural and aesthetic requirements.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <h4>Execution & Craft</h4>
+                <p>Meticulous implementation of structural work or finishing layers by our specialized trade professionals.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <h4>Quality Validation</h4>
+                <p>Final inspection to ensure every detail meets our strict Venetian standards for building excellence.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--bg-base);">
+        <div class="contact-container">
+            <h2 class="section-title" style="text-align: center;">Initialize Consultation</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: #777;">Inquire about our specialized construction and finishing capabilities for your next project.</p>
+            <div class="form-field">
+                <label>Company / Contact Name</label>
+                <div class="mock-input">Enter your identity...</div>
+            </div>
+            <div class="form-field">
+                <label>Professional Email</label>
+                <div class="mock-input">contact@domain.it</div>
+            </div>
+            <div class="form-field">
+                <label>Project Details & Structural Needs</label>
+                <div class="mock-input" style="height: 120px;">Describe your architectural vision...</div>
+            </div>
+            <div style="text-align: center;">
+                <div class="submit-btn">Request Technical Proposal</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>D.G. DESIGN SRL</h2>
+                <p>Specialized Trade Contractors<br>Brugine, Padova, Italy</p>
+            </div>
+            <div class="footer-col">
+                <h4 style="color: var(--accent); text-transform: uppercase; margin-bottom: 20px;">Headquarters</h4>
+                <p>VIA DOMENICO CAMPAGNOLA 20</p>
+                <p>BRUGINE, PADOVA, 35020</p>
+                <p>ITALY</p>
+            </div>
+            <div class="footer-col">
+                <h4 style="color: var(--accent); text-transform: uppercase; margin-bottom: 20px;">Communications</h4>
+                <p>Email: <strong>info@dimoredesign.com</strong></p>
+                <p>Principal: Giorgia Nevola</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 D.G. DESIGN SRL SEMPLIFICATA. P.IVA IT-35020. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
